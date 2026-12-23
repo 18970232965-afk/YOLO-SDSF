@@ -1,20 +1,30 @@
-# Manuscript-to-run bindings
+# Reproducing the YOLO-SDSF experiments
 
-The manuscript's TeX sources and compiled PDF report the full-depth version, not the later P3/P4 depth-reduced experiment. The three datasets use the same full-depth graph (`configs/models/v8/yolov8l-ours.yaml`) with dataset-specific class counts (10/1/8). The VisDrone graph uses six C2f repeats in each P3/P4 backbone stage, with HSDCF gain initialization 0.35/0.35; learned gains are not constrained to stay at those initial values. `SDES` and `HSDCF` are the current class names; `LearnableHRDetailStem` and `P2P34OverLoCKLiteV2ContextGate` remain available at their historical import paths for existing checkpoints.
+Follow the [README](../README.md) to install dependencies and prepare the data. Run `python reproduce.py list` from the repository root to view the presets. For each dataset, train the `full` variant with `reproduce.py train`, then pass its `best.pt` to `reproduce.py eval` using `--weights`.
 
-| Comparison row | Matching local checkpoint | Source of comparison and notes |
-| --- | --- | --- |
-| VisDrone YOLO-SDSF: AP 30.04, AP50 48.90, AP-small 21.44, AP-medium 41.79 | Overall-AP best, epoch 88; 43,465,628 parameters | Stored training-row percentages: 30.039 / 48.897 / 21.443 / 41.791, at COCO cap 100. Standalone revalidation of the saved checkpoint can differ slightly. |
-| CARPK YOLO-SDSF: AP 69.51, AP50 96.28, AP-small 37.15, AP-medium 70.41 | Overall-AP best, epoch 79 | Saved epoch and final-best prediction cache give slightly different rounded figures. At cap 300, the final-best cache yields 69.5193 / 96.2801 / 37.1490 / 70.4126; the saved epoch yields 69.516 / 96.280 / 37.138 / 70.410. |
-| VEDAI YOLO-SDSF: AP 39.06, AP50 64.34, AP-small 40.38, AP-medium 36.80 | Native-val-fitness best, epoch 110 of 150 | Verified cached test AP300 gives 39.0602 / 64.3432 / 40.3881 / **30.7575**. The current manuscript's **36.80 AP-medium is not supported by this bound export**. The global 100-epoch text also does not match this run's 150 epochs. |
+All three presets use the [full-depth model](../configs/models/v8/yolov8l-ours.yaml) with six C2f repeats at each of P3 and P4. Both trainable HSDCF gains start at 0.35. The release includes source code and configurations but no datasets, trained weights, or third-party baseline implementations.
 
-`configs/experiments.json` binds each preset to its graph and recorded training recipe, and identifies the locally available `best.pt` by SHA-256 and one-based epoch. `paper_row_training_epoch` identifies the nearest historical CSV row where applicable, not necessarily the saved best. Several ablation rows (SDES, HSDCF, P2, SDES+P2, HSDCF+P2) match non-best training epochs; only the local best/last aliases were available for those runs. The YOLOv5-L baseline has the same issue. For the two YOLO11-L transfer rows, the packaged graphs are the closest supported local variants; an exact match of all reported metrics to the available checkpoint was not established. The archive does not imply recovery of those exact table-point weights.
+## Checkpoint selection and evaluation
 
-For the unfused VisDrone main graph (10 classes), a CPU profile of a synthetic 1×3×640×640 input measured 236.0484 THOP GFLOPs (2 FLOPs per MAC, default THOP operator coverage; excludes detection postprocessing). This is a complexity estimate, not a speed benchmark.
+Select the checkpoint with the highest validation score. The epochs below refer to the original runs.
 
-## Scope of this archive
+| Preset | Classes | Best / total epochs | Validation score | Reporting split | COCO `maxDets` |
+| --- | ---: | ---: | --- | --- | ---: |
+| `visdrone/full` | 10 | 88/100 | COCO AP at 100 detections | val (548 images) | 100 |
+| `carpk/full` | 1 | 79/100 | COCO AP at 300 detections | val (459 images) | 300 |
+| `vedai/full` | 8 | 110/150 | 0.9 × mAP50–95 + 0.1 × mAP50 | test (126 images) | 300 |
 
-- Included: training and reporting entry points for the three YOLO-SDSF datasets, the full-depth VisDrone ablation/transfer recipes, data preparation for VisDrone and VEDAI, and staging of the historical CARPK YOLO export and its matching COCO annotations. CARPK validation uses the same 47,500 original-pixel annotations as the reference: string image IDs are mapped in the original JSON image order, annotation IDs are made positive, and category 0 and coordinates are preserved.
-- Excluded: third-party baseline implementations, manuscript and figures, dataset images/annotations, and checkpoints. The seed-42 VEDAI split manifest contains only file identifiers. Official dataset licensing and access are separate.
-- The manuscript's **106.11 FPS** and five-curve PR PDF are not bound here to the full-depth epoch-88 weights. The known later fixed-input benchmark uses the reduced-depth model; do not substitute that FPS. The manuscript PR PDF and the available reduced-depth chart differ as artifacts; visual legend labels do not identify the underlying weights. Neither figure nor speed table has been relabeled or silently replaced.
-- Source changes are limited to reproduction entry points, the offline plotting-font fallback, and exposing the two manuscript module names. Model YAMLs use the new identifiers without changing layer wiring or channel widths. The original training workspace is unchanged. The bounded CPU checks are not full training or a new benchmark.
+CARPK uses the same split for selection and reporting. VEDAI uses a separate test split and the supplied seed-42 split manifest. All presets export up to 300 detections per image after NMS. COCO scoring uses the dataset-specific `maxDets` limits above.
+
+## Reference results
+
+Multiply the COCO metrics in `coco_metrics.json` by 100 to compare them with the reported percentages below.
+
+| Dataset | AP | AP50 | AP-small | AP-medium |
+| --- | ---: | ---: | ---: | ---: |
+| VisDrone | 30.04 | 48.90 | 21.44 | 41.79 |
+| CARPK | 69.51 | 96.28 | 37.15 | 70.41 |
+| VEDAI | 39.06 | 64.34 | 40.38 | 30.76 |
+
+VisDrone scores come from the training log and may vary slightly on re-evaluation. CARPK AP was 69.516% in the epoch 79 log and 69.5193% in the final `best.pt` evaluation. VEDAI scores come from cached test predictions.
+
