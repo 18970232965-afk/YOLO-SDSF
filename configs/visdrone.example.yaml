@@ -1,0 +1,5 @@
+path: ../datasets/VisDrone
+train: VisDrone2019-DET-train/images
+val: VisDrone2019-DET-val/images
+json_file: VisDrone2019-DET-val/annotations/instances_val.json
+names: [pedestrian, people, bicycle, car, van, truck, tricycle, awning-tricycle, bus, motor]

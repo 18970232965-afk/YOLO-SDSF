@@ -1,0 +1,7 @@
+# Point to the historically prepared YOLO-layout CARPK root.
+path: ../datasets/CARPK
+train: images/train
+val: images/val
+# CARPK car category ID = 0; only annotation IDs must be positive.
+json_file: annotations/instances_val_ids_fixed.json
+names: [car]

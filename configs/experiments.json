@@ -1,0 +1,281 @@
+{
+  "visdrone": {
+    "full": {
+      "model": "configs/models/v8/yolov8l-ours.yaml",
+      "recipe": "configs/recipes/visdrone/full.yaml",
+      "nc": 10,
+      "parameters": 43465628,
+      "strides": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "paper_row_training_epoch": 88,
+      "local_best_epoch": 88,
+      "local_best_sha256": "c778af4792adf8806d433535b0810e9a7ac395621ac8e707ed10ec4ff716464e",
+      "training_row_percent": {
+        "AP50": 48.897,
+        "AP": 30.038999999999998,
+        "APs": 21.443,
+        "APm": 41.791
+      }
+    },
+    "baseline": {
+      "model": "configs/models/v8/yolov8l-visdrone-baseline.yaml",
+      "recipe": "configs/recipes/visdrone/baseline.yaml",
+      "nc": 10,
+      "parameters": 43637550,
+      "strides": [
+        8,
+        16,
+        32
+      ],
+      "paper_row_training_epoch": 81,
+      "local_best_epoch": 81,
+      "local_best_sha256": "bf7ebcc7b616e7ced62941b6a4dd3e7906df5169411186cb07a712559a4e53fa",
+      "training_row_percent": {
+        "AP50": 39.981,
+        "AP": 24.195,
+        "APs": 14.061000000000002,
+        "APm": 36.723
+      }
+    },
+    "sdes": {
+      "model": "configs/models/v8/yolov8l-SDES.yaml",
+      "recipe": "configs/recipes/visdrone/sdes.yaml",
+      "nc": 10,
+      "parameters": 43662504,
+      "strides": [
+        8,
+        16,
+        32
+      ],
+      "paper_row_training_epoch": 82,
+      "local_best_epoch": 81,
+      "local_best_sha256": "6aeb1adfb25a0558fcf92dcfb64b09f5595939bbe53ae60528648d982b8d8688",
+      "training_row_percent": {
+        "AP50": 41.423,
+        "AP": 25.123,
+        "APs": 14.796999999999999,
+        "APm": 38.12
+      }
+    },
+    "hsdcf": {
+      "model": "configs/models/v8/yolov8l-HSDCF.yaml",
+      "recipe": "configs/recipes/visdrone/hsdcf.yaml",
+      "nc": 10,
+      "parameters": 45523416,
+      "strides": [
+        8,
+        16,
+        32
+      ],
+      "paper_row_training_epoch": 90,
+      "local_best_epoch": 84,
+      "local_best_sha256": "f74f552730674f4e41f8d1a3860141eb5329064ea0bd65ecb918e082a790f3d4",
+      "training_row_percent": {
+        "AP50": 42.856,
+        "AP": 26.240999999999996,
+        "APs": 17.028,
+        "APm": 39.528999999999996
+      }
+    },
+    "p2": {
+      "model": "configs/models/v8/yolov8l-p2.yaml",
+      "recipe": "configs/recipes/visdrone/p2.yaml",
+      "nc": 10,
+      "parameters": 42851960,
+      "strides": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "paper_row_training_epoch": 86,
+      "local_best_epoch": 87,
+      "local_best_sha256": "348066467c18033185882bbca970c35202cf8020ac9d0516cd4366c8ee9a43d6",
+      "training_row_percent": {
+        "AP50": 46.215,
+        "AP": 28.105000000000004,
+        "APs": 19.051000000000002,
+        "APm": 39.373999999999995
+      }
+    },
+    "sdes-p2": {
+      "model": "configs/models/v8/yolov8l-SDES-p2.yaml",
+      "recipe": "configs/recipes/visdrone/sdes-p2.yaml",
+      "nc": 10,
+      "parameters": 42876914,
+      "strides": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "paper_row_training_epoch": 81,
+      "local_best_epoch": 83,
+      "local_best_sha256": "865aa64a10de83b6e605dd09107f4519c2f6cbf2df6a276a4cc077d15d6385b0",
+      "training_row_percent": {
+        "AP50": 46.44,
+        "AP": 28.325,
+        "APs": 19.828000000000003,
+        "APm": 40.178999999999995
+      }
+    },
+    "hsdcf-p2": {
+      "model": "configs/models/v8/yolov8l-p2-HSDCF.yaml",
+      "recipe": "configs/recipes/visdrone/hsdcf-p2.yaml",
+      "nc": 10,
+      "parameters": 43128098,
+      "strides": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "paper_row_training_epoch": 85,
+      "local_best_epoch": 82,
+      "local_best_sha256": "0c408a25bcda2b435183e68ec35f551d5b97a2f6e374991081f28e5fa26bc9e3",
+      "training_row_percent": {
+        "AP50": 46.672000000000004,
+        "AP": 28.323999999999998,
+        "APs": 19.853,
+        "APm": 39.784000000000006
+      }
+    },
+    "sdes-hsdcf": {
+      "model": "configs/models/v8/yolov8l-SDES-HSDCF.yaml",
+      "recipe": "configs/recipes/visdrone/sdes-hsdcf.yaml",
+      "nc": 10,
+      "parameters": 45548370,
+      "strides": [
+        8,
+        16,
+        32
+      ],
+      "paper_row_training_epoch": 90,
+      "local_best_epoch": 90,
+      "local_best_sha256": "a8c277a30fba60ba48c9e31ebfa444cf11219a3366b882ff54d78e17e930adae",
+      "training_row_percent": {
+        "AP50": 44.29,
+        "AP": 27.313,
+        "APs": 17.483999999999998,
+        "APm": 40.722
+      }
+    },
+    "v5-baseline": {
+      "model": "configs/models/v5/yolov5l.yaml",
+      "recipe": "configs/recipes/visdrone/v5-baseline.yaml",
+      "nc": 10,
+      "parameters": 53171054,
+      "strides": [
+        8,
+        16,
+        32
+      ],
+      "paper_row_training_epoch": 94,
+      "local_best_epoch": 84,
+      "local_best_sha256": "1722360aa8b40927f3cd888dd4fe7d8d7a74ff6ff818e62c20ea042fbcaf4c29",
+      "training_row_percent": {
+        "AP50": 39.689,
+        "AP": 23.782,
+        "APs": 13.780999999999999,
+        "APm": 36.057
+      }
+    },
+    "v5-sdsf": {
+      "model": "configs/models/v5/yolov5l-ours.yaml",
+      "recipe": "configs/recipes/visdrone/v5-sdsf.yaml",
+      "nc": 10,
+      "parameters": 51683484,
+      "strides": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "paper_row_training_epoch": 87,
+      "local_best_epoch": 87,
+      "local_best_sha256": "86c75cee7ac648cf948f51b9f0d22f42e7e7479b30c61518881bb9e3caab0f39",
+      "training_row_percent": {
+        "AP50": 47.795,
+        "AP": 29.115000000000002,
+        "APs": 20.461,
+        "APm": 41.008
+      }
+    },
+    "yolo11-baseline": {
+      "model": "configs/models/11/yolo11l.yaml",
+      "recipe": "configs/recipes/visdrone/yolo11-baseline.yaml",
+      "nc": 10,
+      "parameters": 25318190,
+      "strides": [
+        8,
+        16,
+        32
+      ],
+      "paper_row_training_epoch": null,
+      "local_best_epoch": 85,
+      "local_best_sha256": "6aca4407288b1c2b943225cd9740bd0808fbef177ca04faa353a3cac69c5a44c",
+      "training_row_percent": null
+    },
+    "yolo11-sdsf": {
+      "model": "configs/models/11/yolo11l-ours.yaml",
+      "recipe": "configs/recipes/visdrone/yolo11-sdsf.yaml",
+      "nc": 10,
+      "parameters": 22899740,
+      "strides": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "paper_row_training_epoch": null,
+      "local_best_epoch": 87,
+      "local_best_sha256": "433838bed7cfb8fcda9da1b1dc0b5734617ff385b69168b1ca0a10860ded3dac",
+      "training_row_percent": null
+    }
+  },
+  "carpk": {
+    "full": {
+      "model": "configs/models/v8/yolov8l-ours.yaml",
+      "recipe": "configs/recipes/carpk/full.yaml",
+      "nc": 1,
+      "parameters": 43460984,
+      "strides": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "paper_row_training_epoch": 79,
+      "local_best_epoch": 79,
+      "local_best_sha256": "ec499b5eb43c926f7ab998ddd204d7ade38f774bb7751775de59c8a11d83ceea",
+      "training_row_percent": {
+        "AP50": 96.28,
+        "AP": 69.516,
+        "APs": 37.138,
+        "APm": 70.41
+      }
+    }
+  },
+  "vedai": {
+    "full": {
+      "model": "configs/models/v8/yolov8l-ours.yaml",
+      "recipe": "configs/recipes/vedai/full.yaml",
+      "nc": 8,
+      "parameters": 43464596,
+      "strides": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "paper_row_training_epoch": 110,
+      "local_best_epoch": 110,
+      "local_best_sha256": "334edcc260e2ef3e05971468c11aa11f0b0dc2cff90653cc574aca5e3520b298",
+      "training_row_percent": null
+    }
+  }
+}
